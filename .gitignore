@@ -17,3 +17,4 @@ dist/
 # Packages from labs 4-6
 *.rpm
 *.deb
+.env
