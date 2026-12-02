@@ -7,11 +7,14 @@ services:
     ports:
       - "8080:8080"
       - "50000:50000"
+      - "8443:8443"
     volumes:
-      - jenkins_home:/var/jenkins_home
+      - ~/jenkins_home:/var/jenkins_home
       - /var/run/docker.sock:/var/run/docker.sock
     networks:
       - jenkins-net
+    environment:
+      - JENKINS_OPTS=--httpsPort=8443 --httpsKeyStore=/var/jenkins_home/jenkins.jks --httpsKeyStorePassword=${KEYSTORE_PASSWORD}
 
   jenkins-agent:
     build: ./jenkins/agent
@@ -24,9 +27,18 @@ services:
       - JENKINS_SECRET=${JENKINS_SECRET}
     networks:
       - jenkins-net
-
-volumes:
-  jenkins_home:
+    
+  jenkins-agent-2:
+    build: ./jenkins/agent-deb
+    container_name: jenkins-agent-2
+    depends_on:
+      - jenkins-master
+    environment:
+      - JENKINS_URL=http://jenkins-master:8080
+      - JENKINS_AGENT_NAME=agent-2
+      - JENKINS_SECRET=${JENKINS_SECRET_2}
+    networks:
+      - jenkins-net
 
 networks:
   jenkins-net:
