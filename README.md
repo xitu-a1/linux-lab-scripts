@@ -8,6 +8,7 @@ Bash scripts for the labs of the course "System Programming and OS Administratio
 - `count_files.1`, `count-files.conf` - man page and config file
 - `packaging/rpm/count-files.spec` - spec file for the RPM package
 - `packaging/deb/debian/` - files for the DEB package
+- `docker-compose.yml`, `jenkins/` - Jenkins in Docker (master and two agents)
 
 ## Usage
 
@@ -23,6 +24,12 @@ Bash scripts for the labs of the course "System Programming and OS Administratio
 ## Example
 
 ![Example output](images/demo.png)
+
+## Jenkins
+
+![Jenkins nodes over HTTPS](images/jenkins-nodes.png)
+
+![Jenkins data, backups and cron](images/jenkins-data.png)
 
 ## PPA
 
