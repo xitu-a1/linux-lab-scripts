@@ -15,6 +15,8 @@ services:
       - jenkins-net
     environment:
       - JENKINS_OPTS=--httpsPort=8443 --httpsKeyStore=/var/jenkins_home/jenkins.jks --httpsKeyStorePassword=${KEYSTORE_PASSWORD}
+    group_add:
+      - "115"
 
   jenkins-agent:
     build: ./jenkins/agent
