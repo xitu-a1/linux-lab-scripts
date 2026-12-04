@@ -9,6 +9,7 @@ Bash scripts for the labs of the course "System Programming and OS Administratio
 - `packaging/rpm/count-files.spec` - spec file for the RPM package
 - `packaging/deb/debian/` - files for the DEB package
 - `docker-compose.yml`, `jenkins/` - Jenkins in Docker (master and two agents)
+- `Jenkinsfile` - Jenkins pipeline (test, build, publish packages)
 
 ## Usage
 
@@ -24,6 +25,14 @@ Bash scripts for the labs of the course "System Programming and OS Administratio
 ## Example
 
 ![Example output](images/demo.png)
+
+## Jenkins Pipeline
+
+![Pipeline stages](images/pipeline-stages.png)
+
+![Email notification](images/pipeline-email.png)
+
+![Published packages](images/pipeline-repo.png)
 
 ## Jenkins
 
